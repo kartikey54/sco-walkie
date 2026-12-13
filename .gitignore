@@ -1,0 +1,8 @@
+.DS_Store
+.cache/
+__pycache__/
+*.pyc
+.env
+video/
+*.mp4
+eval-results/

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Export generator="Cache" version="25">
+  <Document name="sco-walkie.ZPM">
+    <Module>
+      <Name>sco-walkie</Name>
+      <Version>1.0.0</Version>
+      <Description>Walkie: a push-to-talk assistant for the warehouse floor on InterSystems Supply Chain Orchestrator. Answers from SCO data with IRIS Vector Search and a free local model (Ollama); every step is an Interoperability message, so each answer has a full trace (Visual Trace, SQL, cube, KPIs). Grounding guard, supplier on-time KPI, next-lot API, humidity issues, spoken morning briefing.</Description>
+      <Keywords>supply chain,SCO,AI,assistant,vector search,LLM,ollama,voice,interoperability,traceability,embedded python</Keywords>
+      <Author>
+        <Person>Kartikey Sharma</Person>
+        <License>MIT</License>
+        <CopyrightDate>2026</CopyrightDate>
+      </Author>
+      <Packaging>module</Packaging>
+      <SourcesRoot>src/cls</SourcesRoot>
+      <Resource Name="Walkie.PKG"/>
+      <FileCopy Name="src/python/walkie/" Target="${mgrdir}walkie/python/walkie/"/>
+      <FileCopy Name="data/walkie/" Target="${mgrdir}walkie/data/walkie/"/>
+      <FileCopy Name="src/web/walkie/" Target="${mgrdir}walkie/web/"/>
+      <Invoke Class="Walkie.Setup.Installer" Method="Run" Phase="Activate" When="After">
+        <Arg>${mgrdir}walkie/</Arg>
+      </Invoke>
+      <UnitTest Name="/tests" Package="Walkie.Test" Phase="test"/>
+    </Module>
+  </Document>
+</Export>

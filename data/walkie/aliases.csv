@@ -1,0 +1,72 @@
+kind,ref,alias
+product,PART001,candy canes
+product,PART001,candy cane
+product,PART001,canes
+product,PART002,peppermint bark
+product,PART002,bark
+product,PART003,butter cookies
+product,PART003,sugar cookies
+product,PART003,butter sugar cookies
+product,PART004,gingerbread cookies
+product,PART004,gingerbread men
+product,PART005,gingerbread house
+product,PART005,gingerbread kit
+product,PART006,shortbread
+product,PART006,shortbread tins
+product,PART007,truffles
+product,PART007,milk chocolate truffles
+product,PART008,chocolate santas
+product,PART008,dark chocolate santas
+product,PART008,santas
+product,PART009,hot cocoa
+product,PART009,cocoa mix
+product,PART010,cinnamon almonds
+product,PART010,almonds
+product,PART011,cashews
+product,PART011,honey cashews
+product,PART012,mixed nuts
+product,PART012,holiday nuts
+product,PART013,caramel popcorn
+product,PART013,popcorn
+product,PART014,granola bars
+product,PART014,cranberry bars
+product,PART015,chocolate pretzels
+product,PART015,pretzels
+product,PART016,baskets and wrap
+product,PART016,wrap sets
+product,PROD001,cookie basket
+product,PROD001,classic cookie basket
+product,PROD002,peppermint basket
+product,PROD003,chocolate basket
+product,PROD003,chocolate deluxe
+product,PROD004,gingerbread house basket
+product,PROD005,nut sampler
+product,PROD005,nutcracker
+product,PROD006,snack box
+product,PROD006,fireside box
+product,PROD007,grand basket
+product,PROD007,winter wonderland
+product,PROD008,office tray
+product,PROD008,sharing tray
+supplier,SUP-0001,north pole
+supplier,SUP-0001,the candy cane people
+supplier,SUP-0002,golden oven
+supplier,SUP-0002,the bakery
+supplier,SUP-0003,cocoa ridge
+supplier,SUP-0003,the chocolate supplier
+supplier,SUP-0004,harvest hollow
+supplier,SUP-0004,the nut company
+supplier,SUP-0005,prairie crunch
+supplier,SUP-0005,the snack supplier
+supplier,SUP-0006,ribbon and box
+supplier,SUP-0006,the packaging supplier
+customer,CUST001,main street
+customer,CUST002,evergreen
+customer,CUST003,hearthside
+customer,CUST004,northpoint
+customer,CUST005,riverbend
+customer,CUST006,corner pantry
+customer,CUST007,lakeview
+customer,CUST008,snowcap
+customer,CUST009,hilltop
+customer,CUST010,giftly

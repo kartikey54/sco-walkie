@@ -1,0 +1,9 @@
+{
+  "name": "Walkie for SCO",
+  "short_name": "Walkie",
+  "start_url": "/walkie/index.html",
+  "display": "standalone",
+  "background_color": "#0f1a14",
+  "theme_color": "#0f1a14",
+  "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml"}]
+}

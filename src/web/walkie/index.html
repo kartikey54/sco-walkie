@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1a14">
+<title>Walkie for SCO</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img src="icon.svg" alt="" width="28" height="28"><span>Walkie</span><small>CrunchCo warehouse, on Supply Chain Orchestrator</small></div>
+  <div id="status" class="status" title="Model and data status">checking...</div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" data-tab="talk" class="on">Talk</button>
+  <button role="tab" data-tab="today">Today</button>
+  <button role="tab" data-tab="traces">Traces</button>
+</nav>
+
+<main>
+  <section id="talk" class="pane on">
+    <div id="log" class="log" aria-live="polite"></div>
+    <div class="chips" id="chips">
+      <button>Morning briefing</button>
+      <button>Which lot of candy canes should I pack next?</button>
+      <button>Which supplier is late most often?</button>
+      <button>Will it be damp at the dock?</button>
+      <button>How many store orders are late?</button>
+      <button>What do I do with a crushed case?</button>
+    </div>
+    <form id="ask" class="ask" autocomplete="off">
+      <input id="q" type="text" placeholder="Ask Walkie, or hold the button and talk" aria-label="Question">
+      <button type="submit" class="send" aria-label="Send">&#10148;</button>
+    </form>
+    <div class="ptt-wrap">
+      <button id="ptt" class="ptt" aria-label="Hold to talk"><span class="ring"></span><span class="label">Hold to talk</span></button>
+      <label class="speak"><input type="checkbox" id="speak" checked> Read answers aloud</label>
+    </div>
+  </section>
+
+  <section id="today" class="pane">
+    <div id="dash" class="dash"><p class="muted">Loading...</p></div>
+  </section>
+
+  <section id="traces" class="pane">
+    <div id="stats" class="stats"></div>
+    <div class="split">
+      <div id="turns" class="turns"></div>
+      <div id="trace" class="trace"><p class="muted">Pick a question to see its trace: every step of the Interoperability session, with prompts, tokens and timings.</p></div>
+    </div>
+  </section>
+</main>
+
+<template id="tpl-turn">
+  <article class="turn">
+    <p class="you"></p>
+    <div class="bot">
+      <p class="say"></p>
+      <div class="meta"></div>
+      <div class="cards"></div>
+      <div class="actions"></div>
+    </div>
+  </article>
+</template>
+
+<script src="app.js"></script>
+</body>
+</html>

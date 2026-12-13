@@ -1,0 +1,7 @@
+.git
+.cache
+docs/media
+*.mp4
+video
+__pycache__
+eval-results

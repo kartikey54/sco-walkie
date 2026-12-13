@@ -1,0 +1,61 @@
+question,tool,arg
+Morning Walkie what's happening today,briefing,
+Give me the rundown before the first truck,briefing,
+What are the big problems this Monday,briefing,
+Brief me,briefing,
+Which supplier keeps showing up late,supplier_performance,
+How reliable is Golden Oven Bakery,supplier_performance,SUP-0002
+Is North Pole Confections on time lately,supplier_performance,SUP-0001
+How is the chocolate supplier doing on deliveries,supplier_performance,SUP-0003
+Are any inbound trucks running behind,supplier_performance,
+Rank the suppliers by on time delivery,supplier_performance,
+How late is Harvest Hollow usually,supplier_performance,SUP-0004
+Which lot of candy canes should I pack next,next_lot,PART001
+What's the next good lot of butter sugar cookies,next_lot,PART003
+Next lot of gingerbread cookies please,next_lot,PART004
+Which truffles do I pick first,next_lot,PART007
+Pick order for the chocolate santas,next_lot,PART008
+What lot of shortbread goes out next,next_lot,PART006
+Which peppermint bark should we use first,next_lot,PART002
+Next lot of popcorn with at least 30 days left,next_lot,PART013
+Which batch of hot cocoa do I grab,next_lot,PART009
+How many candy canes do we have,stock,PART001
+Are we running low on cashews,stock,PART011
+How much peppermint bark is left,stock,PART002
+Do we have enough wrap sets,stock,PART016
+When do more granola bars arrive,stock,PART014
+Stock level for mixed nuts,stock,PART012
+Is it going to be humid at the dock,humidity,
+Will the weather ruin the cookies this week,humidity,
+Any damp air coming in the next two days,humidity,
+Do I need to move anything because of the storm,humidity,
+What's the humidity looking like,humidity,
+Should I turn on the dehumidifiers,humidity,
+How many store orders are behind,late_orders,
+Which store orders missed the ship date,late_orders,
+Are we late on anything for Lakeview Supermarket,late_orders,CUST007
+What has to go out in the next few days,late_orders,
+Any overdue orders for Giftly Online,late_orders,CUST010
+What's our best selling basket,revenue,
+How much have the Peppermint Lovers baskets made,revenue,PROD002
+Total sales so far,revenue,
+Which gift baskets bring in the most money,revenue,
+Revenue for the chocolate deluxe basket,revenue,PROD003
+What's about to go out of date,expiring,
+How much stock expires in the next 3 weeks,expiring,
+Is anything already expired,expiring,
+Which lots are short dated,expiring,
+A case of cookies came in crushed what do I do,handbook,
+What's the rule for damp weather,handbook,
+Who do I call at the bakery about a late truck,handbook,
+Can I swap cashews for mixed nuts in the nut sampler,handbook,
+When does the store truck leave,handbook,
+Where do lots with less than 21 days go,handbook,
+What goes in the Chocolate Deluxe basket,handbook,
+How warm can the chocolate get,handbook,
+Log this the dock door 3 seal is broken,raise_issue,
+Flag that pallet of pretzels as water damaged,raise_issue,
+Report a problem with the dehumidifier,raise_issue,
+Make a note that the Golden Oven truck came without paperwork,raise_issue,
+Write up the wet boxes in aisle A for the shift lead,raise_issue,
+Open an issue for the broken forklift,raise_issue,

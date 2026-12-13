@@ -1,0 +1,6 @@
+ZoneId,Name,DraftFactor,RhLimitPct
+Z-DOCK,Receiving dock (doors 1-4),0.7,70
+Z-A,"Aisle A, north wall",0.55,65
+Z-B,"Aisle B, centre racks",0.3,60
+Z-C,"Aisle C, chocolate bay",0.2,55
+Z-PACK,Packing line,0.4,62

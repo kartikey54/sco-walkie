@@ -1,0 +1,76 @@
+tool,example
+briefing,give me the morning briefing
+briefing,what do I need to know this morning
+briefing,how are we doing today
+briefing,catch me up on the warehouse
+briefing,what's the status of the warehouse
+briefing,anything I should worry about today
+briefing,summary of today
+briefing,read me the dashboard
+supplier_performance,which suppliers deliver late
+supplier_performance,who is our least reliable supplier
+supplier_performance,how often is the bakery late
+supplier_performance,on time delivery by supplier
+supplier_performance,is any truck running late
+supplier_performance,how reliable is this vendor
+supplier_performance,which supplier should I call about late deliveries
+supplier_performance,supplier scorecard
+next_lot,which lot should I pack next
+next_lot,what lot do I pick first
+next_lot,next expiring lot of cookies
+next_lot,which batch should we use first
+next_lot,oldest good stock to pack
+next_lot,what should I pull from the shelf next
+next_lot,give me the next lot to pick
+next_lot,first expiry first out for this item
+stock,how many do we have on hand
+stock,how much stock is left
+stock,are we running low
+stock,do we have enough for the baskets
+stock,inventory level of this item
+stock,when is the next delivery of this item
+stock,is it below the reorder level
+humidity,will it be damp tomorrow
+humidity,is the air going to be humid
+humidity,is a storm coming
+humidity,will the cookies go stale
+humidity,humidity forecast for the warehouse
+humidity,which zones are too damp
+humidity,should I move stock because of the weather
+humidity,is it going to rain
+late_orders,how many store orders are late
+late_orders,which orders missed their ship date
+late_orders,are we behind on store orders
+late_orders,what should ship today
+late_orders,orders that are overdue
+late_orders,late orders for this store
+late_orders,what is due to ship this week
+revenue,how much revenue have we made
+revenue,which basket sells best
+revenue,top selling gift baskets
+revenue,sales by basket
+revenue,how much money did this basket bring in
+revenue,what are our best sellers
+expiring,what stock is about to expire
+expiring,what is going off soon
+expiring,anything past its date
+expiring,what expires in the next three weeks
+expiring,how much inventory is expiring
+expiring,which lots are short dated
+handbook,what do I do when a case arrives crushed
+handbook,how should I handle a late supplier
+handbook,what is the procedure for damp weather
+handbook,who do I call at the bakery
+handbook,can I substitute an item in a basket
+handbook,what time does the truck leave
+handbook,where do short dated lots go
+handbook,what goes in the cookie basket
+handbook,how do I receive a delivery
+handbook,what is the safety rule for forklifts
+raise_issue,log this as an issue
+raise_issue,flag a problem
+raise_issue,report a damaged pallet
+raise_issue,make a note that the dock door is broken
+raise_issue,create an issue for the late truck
+raise_issue,raise an issue about wet boxes
+raise_issue,write this up for the shift lead
