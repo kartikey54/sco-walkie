@@ -23,9 +23,9 @@ jobs:
         run: docker compose build --progress=plain sco webgateway 2>&1 | tee build.log
       - name: Unit test results
         run: |
-          grep -E "Walkie/Test (passed|failed)|FAILED|Setup failed" build.log || true
-          grep -q "Walkie/Test passed" build.log
-          ! grep -q "Some tests FAILED" build.log
+          grep -E "Walkie/Test (passed|failed)|Test (START|SUCCESS|FAILURE)|FAILED|Setup failed" build.log || true
+          grep -qE "Walkie/Test passed|Test SUCCESS" build.log
+          ! grep -qE "Some tests FAILED|Test FAILURE" build.log
       - name: Start SCO and the web gateway
         run: |
           docker compose up -d sco webgateway
