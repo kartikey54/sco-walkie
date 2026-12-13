@@ -78,7 +78,7 @@ ClassMethod Set(item As Ens.Config.Item, target As %String, name As %String, val
 /// The model the assistant uses now: {provider, url, model}
 ClassMethod LLMSettings() As %DynamicObject
 {
-    set o = {"provider": "ollama", "url": "http://ollama:11434", "model": "qwen3:4b"}
+    set o = {"provider": "ollama", "url": "http://ollama:11434", "model": "qwen3:1.7b"}
     set prodName = ##class(Ens.Director).GetActiveProductionName()
     set prod = ##class(Ens.Config.Production).%OpenId(prodName)
     quit:'$isobject(prod) o

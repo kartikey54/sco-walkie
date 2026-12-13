@@ -22,7 +22,7 @@ Everything is computed **as of Friday 2026-12-11**, the contest snapshot date; t
 
 ## Install and run (Docker, 3 commands)
 
-Requirements: Docker with Compose v2, git, internet access during the build and the first start, about 6 GB of free memory (SCO about 2 GB, the local model about 3 GB). Works on x86-64 and ARM64 (Apple silicon). No GPU needed, no API key, no `sudo`.
+Requirements: Docker with Compose v2, git, internet access during the build and the first start, about 5 GB of free memory (SCO about 2 GB, the local model about 2 GB). Works on x86-64 and ARM64 (Apple silicon). No GPU needed, no API key, no `sudo`.
 
 ```bash
 git clone https://github.com/kartikey54/sco-walkie.git
@@ -32,7 +32,7 @@ docker compose up -d --build
 
 The build starts from `containers.intersystems.com/intersystems/supplychainorchestrator-community:2026.1-1.7.3`, installs IPM, then installs this module with IPM. The installer downloads the CrunchCo snapshot from [sc-developer-contest-setup](https://github.com/isc-chlangle/sc-developer-contest-setup) at a pinned commit (as the organizers asked) and loads it into the SCO data model, loads the Walkie dataset, downloads the sentence-embedding model (all-MiniLM-L6-v2, ONNX, pinned revision), builds the vector index, adds seven items to the SCO production, pulls the humidity forecast and raises humidity issues, builds six cubes, registers seven Business KPIs and two IRIS BI dashboards, and runs the unit tests. The first build takes about 5 minutes.
 
-On the first start the `ollama-pull` service downloads the local model (**qwen3:4b**, about 2.5 GB) into a volume. Until it is there Walkie still answers every question, with the tools' own sentences; the status line on the page turns green when the model is ready (`docker compose logs -f ollama-pull` shows the download).
+On the first start the `ollama-pull` service downloads the local model (**qwen3:1.7b**, about 1.4 GB) into a volume. Until it is there Walkie still answers every question, with the tools' own sentences; the status line on the page turns green when the model is ready (`docker compose logs -f ollama-pull` shows the download).
 
 | What | URL |
 |---|---|
@@ -53,7 +53,7 @@ The portal pages need SuperUser / SYS. Ports 52790 (web) and 1990 (superserver) 
 Any model Ollama has, or any OpenAI-compatible endpoint:
 
 ```bash
-WALKIE_LLM_MODEL=qwen3:1.7b docker compose up -d --build          # smaller and faster on CPU
+WALKIE_LLM_MODEL=qwen3:4b docker compose up -d --build            # bigger, better wording, slower on CPU
 WALKIE_LLM_URL=http://host.docker.internal:11434 docker compose up -d --build   # Ollama on the host (uses the Mac GPU)
 ```
 
@@ -137,7 +137,7 @@ Every POST needs the header `X-Walkie: 1` (the page sends it), so a plain cross-
 
 ## How good is it? (60 questions)
 
-`data/walkie/eval/questions.csv` holds 60 questions in Sam's words (none of them are the intent examples in the index), with the expected tool and entity. `python3 scripts/eval.py` sends each through the API in three planner modes. Results on an Apple M1 (Ollama in Docker, CPU only, qwen3:4b):
+`data/walkie/eval/questions.csv` holds 60 questions in Sam's words (none of them are the intent examples in the index), with the expected tool and entity. `python3 scripts/eval.py` sends each through the API in three planner modes. Results on an Apple M1 (Ollama in Docker, CPU only, qwen3:1.7b):
 
 EVAL_TABLE
 

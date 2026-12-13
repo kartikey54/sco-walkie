@@ -10,7 +10,7 @@ Property Provider As %String(VALUELIST = ",ollama,openai") [ InitialExpression =
 /// Base URL: http://ollama:11434 for the compose service, or e.g. https://api.openai.com/v1
 Property URL As %String(MAXLEN = 500) [ InitialExpression = "http://ollama:11434" ];
 
-Property Model As %String(MAXLEN = 100) [ InitialExpression = "qwen3:4b" ];
+Property Model As %String(MAXLEN = 100) [ InitialExpression = "qwen3:1.7b" ];
 
 /// Interoperability credentials whose password is the API key (openai provider only).
 Property Credentials As %String;

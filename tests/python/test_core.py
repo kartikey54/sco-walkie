@@ -36,6 +36,11 @@ class GuardTest(unittest.TestCase):
         r = guard.check("Pack LOT-DEADBEEF next.", self.facts)
         self.assertFalse(r["grounded"])
 
+    def test_small_and_spelled_numbers_are_checked(self):
+        self.assertFalse(guard.check("3 trucks are running late.", {"trucksRunningLate": 5})["grounded"])
+        self.assertFalse(guard.check("Fourteen orders are late.", {"lateOrders": 2})["grounded"])
+        self.assertTrue(guard.check("Five trucks are late; the one in Aisle B first.", {"trucksRunningLate": 5})["grounded"])
+
     def test_extra_text_allows_handbook_numbers(self):
         r = guard.check("Keep it below 55 percent.", {}, extra_text="Aisle C limit 55 percent")
         self.assertTrue(r["grounded"])
@@ -63,6 +68,14 @@ class RouterTest(unittest.TestCase):
         plan, notes = router.validate_llm_plan({"tool": "next_lot", "item": "PART999"}, rplan, {"product": {"PART001"}})
         self.assertEqual(plan["args"]["item"], "PART001")
         self.assertTrue(any("not in SCO" in n for n in notes))
+
+    def test_model_plan_wrong_types_do_not_crash(self):
+        rplan = {"tool": "stock", "args": {"item": "PART001"}, "entities": {}}
+        plan, _ = router.validate_llm_plan({"tool": ["stock"], "item": {"x": 1}}, rplan, {"product": {"PART001"}})
+        self.assertEqual(plan["tool"], "stock")
+
+    def test_keywords_match_word_starts(self):
+        self.assertNotIn("revenue", router.plan("I need to learn this", [])["scores"])
 
     def test_model_plan_unknown_tool_falls_back(self):
         rplan = {"tool": "humidity", "args": {}, "entities": {}}

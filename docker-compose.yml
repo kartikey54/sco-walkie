@@ -2,7 +2,7 @@
 # Phone page: http://localhost:52790/walkie/index.html
 # API:        http://localhost:52790/walkie/api/status
 # Portal:     http://localhost:52790/csp/sys/%25CSP.Portal.Home.zen?$NAMESPACE=SC  (SuperUser / SYS)
-# The first start downloads the local model (qwen3:4b, about 2.5 GB) into the ollama volume;
+# The first start downloads the local model (qwen3:1.7b, about 1.4 GB) into the ollama volume;
 # until it is there, Walkie answers with the tools' own sentences.
 services:
   sco:
@@ -10,7 +10,7 @@ services:
       context: .
       args:
         WALKIE_LLM_URL: ${WALKIE_LLM_URL:-http://ollama:11434}
-        WALKIE_LLM_MODEL: ${WALKIE_LLM_MODEL:-qwen3:4b}
+        WALKIE_LLM_MODEL: ${WALKIE_LLM_MODEL:-qwen3:1.7b}
     image: sco-walkie:latest
     hostname: sco
     ports:
@@ -48,7 +48,7 @@ services:
       - ollama
     environment:
       - OLLAMA_HOST=ollama:11434
-    entrypoint: ["sh", "-c", "until ollama pull ${WALKIE_LLM_MODEL:-qwen3:4b}; do echo retrying in 5 s; sleep 5; done"]
+    entrypoint: ["sh", "-c", "until ollama pull ${WALKIE_LLM_MODEL:-qwen3:1.7b}; do echo retrying in 5 s; sleep 5; done"]
     restart: "no"
 
 volumes:
