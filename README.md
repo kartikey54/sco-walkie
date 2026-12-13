@@ -2,7 +2,7 @@
 
 **TL;DR** Walkie is a push-to-talk assistant for Sam, the CrunchCo warehouse manager, on InterSystems Supply Chain Orchestrator (SCO). Sam holds a button on his phone and asks *"which lot of candy canes do I pack next?"*, *"which supplier is late again?"*, *"will it be damp at the dock?"* or *"give me the morning briefing"*, and hears a short answer read from SCO data. It runs **entirely on your machine for free**: a local model through Ollama (no API key, no data leaves the box), **IRIS Vector Search** to understand what Sam means, and **IRIS Interoperability as the tracing system**: every question is one Interoperability session, so each answer has a full trace (Visual Trace, SQL, a cube, Business KPIs, IRIS BI dashboards) with prompts, tokens and timings. A grounding guard checks every number, lot and date the model says against the facts SCO returned; if anything is off, Sam hears the tool's own sentence instead. This implements Ideas Portal [DPI-I-689](https://ideas.intersystems.com/ideas/DPI-I-689), *Use InterSystems Interoperability as a traceability tool for GenAI LLM pipelines*. `docker compose up -d --build`, then open http://localhost:52790/walkie/index.html.
 
-![Walkie](docs/media/walkie.png)
+![Walkie: talk](docs/media/talk.png)
 
 ## Why Sam would use it on a Monday morning
 
@@ -69,6 +69,8 @@ on an SCO instance (namespace with the SCO data model). The installer does the s
 
 ## How it works
 
+![Walkie: one trace](docs/media/traces.png)
+
 ```
  phone page (push to talk, speech synthesis)
      |  POST /walkie/api/ask
@@ -116,7 +118,7 @@ FROM Walkie_Data.Turn GROUP BY Tool
 | Business KPIs | `WalkieSupplierOnTime` (task 1), `WalkieDampZoneHours` (task 3), `WalkieExpiringStockPct`, `WalkieLateStoreOrders`, `WalkieRevenue` (task 4), `WalkieGroundedPct`, `WalkieAnswerSeconds` (the assistant) |
 | Issue Management | humidity issues per zone and day (task 3), floor reports Sam logs by voice |
 | Data Integration / Interoperability | `Walkie.Weather` pulls the forecast every hour; the assistant itself is a production |
-| Dashboard | the phone's **Today** tab, the spoken briefing, IRIS BI dashboards *Walkie/Warehouse* and *Walkie/Assistant traces* |
+| Dashboard | the phone's **Today** tab ([screenshot](docs/media/today.png), [on a phone](docs/media/phone.png)), the spoken briefing, IRIS BI dashboards *Walkie/Warehouse* and *Walkie/Assistant traces* |
 | IRIS REST API | `/walkie/api` (below) |
 | IRIS Vector Search, Embedded Python | `Walkie.Data.Passage`, `python/walkie` |
 
@@ -137,9 +139,15 @@ Every POST needs the header `X-Walkie: 1` (the page sends it), so a plain cross-
 
 ## How good is it? (60 questions)
 
-`data/walkie/eval/questions.csv` holds 60 questions in Sam's words (none of them are the intent examples in the index), with the expected tool and entity. `python3 scripts/eval.py` sends each through the API in three planner modes. Results on an Apple M1 (Ollama in Docker, CPU only, qwen3:1.7b):
+`data/walkie/eval/questions.csv` holds 60 questions in Sam's words (none of them are the intent examples in the index), with the expected tool and entity. `python3 scripts/eval.py` sends each through the API in three planner modes. Results with the default qwen3:1.7b, Ollama on an Apple M1 host (Metal); with Ollama in Docker on a laptop CPU, expect answers to take a few seconds longer:
 
-EVAL_TABLE
+| Planner mode | Right tool | Right entity | Model worded the answer | Model answer replaced by the guard | Median / p90 seconds |
+|---|---|---|---|---|---|
+| `offline` (router and tools only, no model) | 59/60 | 23/23 | 0/60 | n/a | under 0.1 / 0.1 |
+| `auto` (default: model plans only when the router is unsure, 4 of 60) | 57/60 | 23/23 | 53/60 | 1 | 4.9 / 7.9 |
+| `model` (model plans every question) | 50/60 | 20/23 | 54/60 | 1 | 6.5 / 10.2 |
+
+(The 6 "log this" questions never go to the model: Sam confirms the issue on screen.) Two things stand out: a 1.7B model plans worse than the router plus Vector Search, which is why `auto` asks it only when the router is unsure; and the model is good at the part people notice, turning facts into one spoken sentence, with the guard catching the rare misread number.
 
 The questions were also used while tuning the router's keywords, so read the router numbers as "fits these phrasings", not as a held-out score. The grounding column is the point: an answer with a number that is not in SCO's data does not reach Sam.
 
