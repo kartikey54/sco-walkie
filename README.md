@@ -1,5 +1,7 @@
 # Walkie for SCO: ask the warehouse, out loud
 
+[![build](https://github.com/kartikey54/sco-walkie/actions/workflows/build.yml/badge.svg)](https://github.com/kartikey54/sco-walkie/actions/workflows/build.yml)
+
 **TL;DR** Walkie is a push-to-talk assistant for Sam, the CrunchCo warehouse manager, on InterSystems Supply Chain Orchestrator (SCO). Sam holds a button on his phone and asks *"which lot of candy canes do I pack next?"*, *"which supplier is late again?"*, *"will it be damp at the dock?"* or *"give me the morning briefing"*, and hears a short answer read from SCO data. It runs **entirely on your machine for free**: a local model through Ollama (no API key, no data leaves the box), **IRIS Vector Search** to understand what Sam means, and **IRIS Interoperability as the tracing system**: every question is one Interoperability session, so each answer has a full trace (Visual Trace, SQL, a cube, Business KPIs, IRIS BI dashboards) with prompts, tokens and timings. A grounding guard checks every number, lot and date the model says against the facts SCO returned; if anything is off, Sam hears the tool's own sentence instead. This implements Ideas Portal [DPI-I-689](https://ideas.intersystems.com/ideas/DPI-I-689), *Use InterSystems Interoperability as a traceability tool for GenAI LLM pipelines*. `docker compose up -d --build`, then open http://localhost:52790/walkie/index.html.
 
 ![Walkie: talk](docs/media/talk.png)
@@ -153,13 +155,13 @@ The questions were also used while tuning the router's keywords, so read the rou
 
 ## Tests
 
-The unit tests run in the Docker build (`zpm "sco-walkie test -only"`), against the loaded snapshot: own dataset and vector index present, Vector Search resolves spoken names, intents and handbook passages, next lot follows first expiry first out and the 21-day rule for every part, the tools' supplier on-time rate and late-order count equal the cubes behind the Business KPIs, the briefing passes its own grounding check, a question through the production leaves a complete trace, a model that is down never leaves Sam without an answer, the guard rejects invented numbers and lots, a recorded storm raises the dock issue but not the chocolate bay. Run them again:
+18 IRIS unit tests run in the Docker build (`zpm "sco-walkie test -only"`), against the loaded snapshot; a failed install or a failed test stops the build. They check: own dataset and vector index present, Vector Search resolves spoken names, intents and handbook passages, next lot follows first expiry first out and the 21-day rule for every part, the tools' supplier on-time rate and late-order count equal the cubes behind the Business KPIs, the briefing passes its own grounding check, a question through the production leaves a complete trace, a model that is down never leaves Sam without an answer, the guard rejects invented numbers and lots, a recorded storm raises the dock issue but not the chocolate bay. Run them again:
 
 ```bash
 docker compose exec sco iris session IRIS -U SC '##class(%IPM.Main).Shell("sco-walkie test -only")'
 ```
 
-The core (router, guard, embedder, model client) also has plain-Python tests: `python3 -m unittest discover tests/python -v`.
+The core (router, guard, embedder, model client) also has 19 plain-Python tests: `python3 -m unittest discover tests/python -v`. GitHub Actions (`.github/workflows/build.yml`) does a clean x86-64 build on every push: Python tests, the Docker build with the IRIS tests, then starts SCO and asks a question through the production.
 
 ## Own dataset
 
