@@ -1,5 +1,7 @@
 **Walkie: ask your warehouse out loud**
 
+**Online demo:** https://sco-walkie.developer.iris-cloud.app/walkie/index.html (no login needed; the demo runs without the local LLM, so answers use the tools' own sentences)
+
 Sam runs the CrunchCo warehouse. In December he doesn't have time to click through dashboards. He's got a phone in one hand and a box in the other.
 
 So Walkie lets him hold a button and just ask:
@@ -197,7 +199,7 @@ All in `data/walkie/`, written for this app:
 | Embedded Python | `src/python/walkie`, run inside IRIS by `Walkie.Py`: text matching, scoring, model calls, tools, the answer check; also the weather and data loading | + |
 | Docker Container Usage | `Dockerfile`, `docker-compose.yml` (SCO, Web Gateway, Ollama) | + |
 | IPM Package Deployment | `module.xml`; `zpm "install sco-walkie"` | + |
-| Online Demo | | |
+| Online Demo | https://sco-walkie.developer.iris-cloud.app/walkie/index.html (no login needed; the demo runs without the local LLM, so answers use the tools' own sentences) | + |
 | Implement an InterSystems Community Idea | [DPI-I-689: use InterSystems Interoperability as a traceability tool for GenAI LLM pipelines](https://ideas.intersystems.com/ideas/DPI-I-689). The assistant is a production, so every lookup, model call, tool run and check is a traced message, with a trace API, a timeline view, a cube, KPIs and a dashboard | + |
 | Find a Bug in Supply Chain Orchestrator | | |
 | Complete the Survey | Completed 2026-12-17 ([contest survey](https://forms.cloud.microsoft/r/AGuRKF5Jpn)), signed as Kartikey Sharma for all three of my entries | + |
