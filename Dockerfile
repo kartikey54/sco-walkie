@@ -22,3 +22,12 @@ RUN python3 -m pip install --quiet --no-cache-dir --no-deps --target /usr/irissy
 RUN iris start IRIS \
  && iris session IRIS < iris.script \
  && iris stop IRIS quietly
+
+# Online demo (InterSystems Developer Cloud runs this one image on port 52773): the IRIS
+# web server serves only /walkie/, and DEMO_MODE=1 replaces the default passwords. See demo/.
+USER root
+RUN cp /home/irisowner/walkie/demo/httpd-local.conf /usr/irissys/httpd/conf/httpd-local.conf \
+ && chown irisowner:irisowner /usr/irissys/httpd/conf/httpd-local.conf \
+ && chmod +x /home/irisowner/walkie/demo/start.sh /home/irisowner/walkie/demo/after-start.sh
+USER irisowner
+ENTRYPOINT ["/tini", "--", "/home/irisowner/walkie/demo/start.sh"]
